@@ -6,6 +6,28 @@ import random
 #3 행위를 도출
 #4 객체를 구현
 # Game object class here
+class Ball:
+    def __init__(self):
+        self.x, self.y = random.randint(100,700), 599
+        self.image_b = load_image('ball41x41.png')
+        self.image_s= load_image('ball21x21.png')
+        self.speed = random.randint(3,20)
+        self.id = random.randint(0,1)
+    def update(self):
+        self.y -= self.speed
+        if self.y < 75:
+            if self.id==0:
+                self.y=70
+            elif self.id==1:
+                self.y=80
+            self.x = random.randint(100,700)
+            self.speed = random.randint(3,20)
+    def draw(self):
+        if self.id==0:
+            self.image_b.draw(self.x,self.y)
+        elif self.id==1:
+            self.image_s.draw(self.x+10,self.y-10)
+
 class Zombie:
     def __init__(self):
         self.x, self.y = 100,170
@@ -75,6 +97,10 @@ def reset_world():
     global zombie
     zombie = Zombie()
     world.append(zombie)
+
+    global ball
+    ball = [Ball() for _ in range(20)]
+    world += ball
 
 
 
