@@ -5,7 +5,7 @@ import random
 #2 속성을 도출 -추상화
 #3 행위를 도출
 #4 객체를 구현
-# Game object class here
+
 class Ball:
     def __init__(self):
         self.x, self.y = random.randint(100,700), 599
