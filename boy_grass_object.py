@@ -15,18 +15,15 @@ class Ball:
         self.id = random.randint(0,1)
     def update(self):
         self.y -= self.speed
-        if self.y < 75:
-            if self.id==0:
+        if self.y < 70 and self.id ==0:
                 self.y=70
-            elif self.id==1:
-                self.y=80
-            self.x = random.randint(100,700)
-            self.speed = random.randint(3,20)
+        if self.y < 60 and self.id ==1:
+                self.y=60
     def draw(self):
         if self.id==0:
             self.image_b.draw(self.x,self.y)
         elif self.id==1:
-            self.image_s.draw(self.x+10,self.y-10)
+            self.image_s.draw(self.x,self.y)
 
 class Zombie:
     def __init__(self):
