@@ -9,7 +9,7 @@ import random
 
 class Boy:
     def __init__(self):
-        self.x = 400
+        self.x = random.randint(100,700)
         self.frame=0
         self.image = load_image('run_animation.png')
 
@@ -50,8 +50,8 @@ def reset_world():
     global grass
     grass = Grass()
 
-    global boy
-    boy = Boy()
+    global team
+    team = [Boy() for _ in range(11)]
 
 
 
@@ -62,13 +62,15 @@ reset_world()
 
 def update_world():
     grass.update()
-    boy.update()
+    for boy in team:
+        boy.update()
     pass
 
 def render_world():
     clear_canvas()
     grass.draw()
-    boy.draw()
+    for boy in team:
+        boy.draw()
     update_canvas()
 
 while running:
