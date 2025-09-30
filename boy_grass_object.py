@@ -46,10 +46,10 @@ def update_world():
 
 def render_world():
     clear_canvas()
-    grass.draw(400, 30)
+    grass.draw()
     update_canvas()
 
-while_running:
+while running:
     handle_events() #사용자 입력 처리
     update_world() #객체들의 상호작용을 시뮬레이션, 계산
     render_world() #객체들의 모습을 그린다
