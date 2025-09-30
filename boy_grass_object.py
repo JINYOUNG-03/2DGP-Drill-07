@@ -10,14 +10,16 @@ import random
 class Boy:
     def __init__(self):
         self.x = 400
+        self.frame=0
         self.image = load_image('run_animation.png')
 
     def update(self):
         self.x += 5
+        self.frame = (self.frame+1)%8
         pass
 
     def draw(self):
-        self.image.clip_draw(0,0,100,100,self.x,90)
+        self.image.clip_draw(self.frame*100,0,100,100,self.x,90)
         pass
 
 
