@@ -6,7 +6,20 @@ import random
 #3 행위를 도출
 #4 객체를 구현
 # Game object class here
+class Zombie:
+    def __init__(self):
+        self.x, self.y = 100,170
+        self.frame= 0
+        self.image = load_image('zombie_run_animation.png')
 
+    def update(self):
+        self.frame=(self.frame+1)%10
+        self.x+=5
+    def draw(self):
+        frame_width = self.image.w//10
+        frame_height =  self.image.h
+        self.image.clip_draw(self.frame*frame_width,0,frame_width,frame_height,
+                             self.x,self.y,frame_width//2,frame_height//2)
 class Boy:
     def __init__(self):
         self.x = random.randint(100,700)
@@ -46,12 +59,22 @@ def reset_world():
 
     global running
     running = True
+
+    global world #모든 게임 객체를 담을 수 있는 리스트
+    world = [] #아무것도 없는 빈 세상.
+
     #객체들을 생성
     global grass
     grass = Grass()
+    world.append(grass)
 
     global team
     team = [Boy() for _ in range(11)]
+    world += team #리스트끼리 더한다.
+
+    global zombie
+    zombie = Zombie()
+    world.append(zombie)
 
 
 
@@ -61,16 +84,14 @@ open_canvas()
 reset_world()
 
 def update_world():
-    grass.update()
-    for boy in team:
-        boy.update()
+    for game_object in world:
+        game_object.update()
     pass
 
 def render_world():
     clear_canvas()
-    grass.draw()
-    for boy in team:
-        boy.draw()
+    for game_object in world:
+        game_object.draw()
     update_canvas()
 
 while running:
