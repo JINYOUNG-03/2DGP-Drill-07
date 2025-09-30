@@ -6,6 +6,21 @@ import random
 #3 행위를 도출
 #4 객체를 구현
 # Game object class here
+
+class Boy:
+    def __init__(self):
+        self.x = 400
+        self.image = load_image('run_animation.png')
+
+    def update(self):
+        self.x += 5
+        pass
+
+    def draw(self):
+        self.image.clip_draw(0,0,100,100,self.x,90)
+        pass
+
+
 class Grass:
     def __init__(self):
         self.image  = load_image('grass.png')
@@ -33,6 +48,9 @@ def reset_world():
     global grass
     grass = Grass()
 
+    global boy
+    boy = Boy()
+
 
 
 
@@ -42,11 +60,13 @@ reset_world()
 
 def update_world():
     grass.update()
+    boy.update()
     pass
 
 def render_world():
     clear_canvas()
     grass.draw()
+    boy.draw()
     update_canvas()
 
 while running:
